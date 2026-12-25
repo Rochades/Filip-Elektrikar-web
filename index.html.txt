@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filip Švancar | Elektroinstalace Plzeň a okolí</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #162033;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: rgba(255, 255, 255, 0.12);
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #0b1120 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 780px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 18px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 760px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    .status.err {
+      color: var(--err);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .footer-grid strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .footer-grid a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer-grid a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Filip <span>Švancar</span></a>
+      <a class="btn" href="#poptavka">Nezávazná poptávka</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Spolehlivé elektroinstalace a opravy v Plzni a okolí</h1>
+      <p>
+        Zajišťuji nové rozvody, výměny rozvaděčů, zapojení spotřebičů i odstranění závad pro byty, rodinné domy a firmy v Plzeňském kraji. Cenu řeším individuálně podle skutečného rozsahu práce.
+      </p>
+      <a class="btn" href="#poptavka">Vyplnit poptávku</a>
+    </section>
+
+    <section id="sluzby">
+      <h2>Co pro vás zajistím</h2>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Domovní a bytové rozvody</h3>
+          <p>Kompletní elektroinstalace při rekonstrukcích i novostavbách, zásuvkové a světelné okruhy, příprava pro kuchyně a spotřebiče.</p>
+        </article>
+        <article class="card">
+          <h3>Rozvaděče a domovní okruhy</h3>
+          <p>Výměny starých rozvaděčů za moderní rozvaděče a úpravy domácích okruhů pro spolehlivý provoz.</p>
+        </article>
+        <article class="card">
+          <h3>Poruchy a opravy</h3>
+          <p>Rychlé dohledání a odstranění výpadků proudu, vypadávajících okruhů, poškozených zásuvek, vypínačů nebo svítidel.</p>
+        </article>
+        <article class="card">
+          <h3>Přípojky a venkovní rozvody</h3>
+          <p>Přivedení elektřiny ke garáži, dílně, pergole nebo zahradnímu domku včetně venkovního osvětlení a zásuvek.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="poptavka">
+      <h2>Nezávazná poptávka</h2>
+      <div class="form-box">
+        <form id="poptavka-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="typ_prace">Typ práce *</label>
+              <select id="typ_prace" name="typ_prace" required>
+                <option value="">Vyberte typ práce</option>
+                <option value="Elektroinstalace / rekonstrukce">Elektroinstalace / rekonstrukce</option>
+                <option value="Rozvaděče">Rozvaděče</option>
+                <option value="Oprava / závada">Oprava / závada</option>
+                <option value="Venkovní rozvod / přípojka">Venkovní rozvod / přípojka</option>
+                <option value="Jiná elektro práce">Jiná elektro práce</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="typ_objektu">Typ objektu *</label>
+              <select id="typ_objektu" name="typ_objektu" required>
+                <option value="">Vyberte objekt</option>
+                <option value="Byt">Byt</option>
+                <option value="Rodinný dům">Rodinný dům</option>
+                <option value="Firma / provozovna">Firma / provozovna</option>
+                <option value="Pozemek / garáž">Pozemek / garáž</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="lokalita">Lokalita (město / obec) *</label>
+              <input id="lokalita" name="lokalita" type="text" placeholder="např. Plzeň-Bory, Nýřany, Třemošná" required />
+            </div>
+
+            <div class="field">
+              <label for="termin">Předpokládaný termín</label>
+              <input id="termin" name="termin" type="text" placeholder="např. co nejdříve, příští týden" />
+            </div>
+
+            <div class="field">
+              <label for="jmeno_firma">Jméno nebo název firmy *</label>
+              <input id="jmeno_firma" name="jmeno_firma" type="text" placeholder="Jan Novák / Firma s.r.o." required />
+            </div>
+
+            <div class="field">
+              <label for="ico">IČO (volitelné)</label>
+              <input id="ico" name="ico" type="text" placeholder="např. 30153379" />
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail *</label>
+              <input id="email" name="email" type="email" placeholder="vas@email.cz" required />
+            </div>
+
+            <div class="field">
+              <label for="telefon">Telefon *</label>
+              <input id="telefon" name="telefon" type="tel" placeholder="+420 721 331 703" required />
+            </div>
+
+            <div class="field field-full">
+              <label for="popis">Popis poptávky *</label>
+              <textarea id="popis" name="popis" placeholder="Popište stručně, co potřebujete zapojit, opravit nebo upravit..." required></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button id="submit-btn" class="btn" type="submit">Odeslat nezávaznou poptávku</button>
+          </div>
+
+          <div id="form-status" class="status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>Jméno / Firma</strong>
+          <span>Filip Švancar</span>
+        </div>
+        <div>
+          <strong>IČO</strong>
+          <span>30153379</span>
+        </div>
+        <div>
+          <strong>Adresa / Sídlo</strong>
+          <span>Trnová 123, Trnová u Plzně</span>
+        </div>
+        <div>
+          <strong>Telefon</strong>
+          <a href="tel:+420721331703">+420 721 331 703</a>
+        </div>
+      </div>
+      <p>Elektroinstalační práce v Plzni a Plzeňském kraji.</p>
+    </div>
+  </footer>
+
+  <script>
+    const WEBHOOK_URL = "https://hook.eu1.make.com/mwmhn884kuz5iefl9nlafgwajnv4vyf2";
+    const form = document.getElementById("poptavka-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusEl = document.getElementById("form-status");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      statusEl.textContent = "Odesílám poptávku...";
+      statusEl.className = "status";
+      submitBtn.disabled = true;
+
+      const formData = new FormData(form);
+      const payload = {
+        zdroj: "Web",
+        datum: new Date().toISOString(),
+        typ_prace: (formData.get("typ_prace") || "").toString().trim(),
+        typ_objektu: (formData.get("typ_objektu") || "").toString().trim(),
+        lokalita: (formData.get("lokalita") || "").toString().trim(),
+        termin: (formData.get("termin") || "").toString().trim() || "Neuvedeno",
+        jmeno_firma: (formData.get("jmeno_firma") || "").toString().trim(),
+        ico: (formData.get("ico") || "").toString().trim() || "Neuvedeno",
+        email: (formData.get("email") || "").toString().trim(),
+        telefon: (formData.get("telefon") || "").toString().trim(),
+        popis: (formData.get("popis") || "").toString().trim()
+      };
+
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        form.reset();
+        statusEl.textContent = "Děkuji! Poptávka byla úspěšně odeslána.";
+        statusEl.className = "status ok";
+      } catch (error) {
+        statusEl.textContent = "Poptávku se nepodařilo odeslat. Zkuste to prosím znovu.";
+        statusEl.className = "status err";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
